@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Миний Валентин болох уу?</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .box {
+    text-align: center;
+  }
+  h1 {
+    color: #e53935;
+  }
+  button {
+    font-size: 20px;
+    padding: 12px 24px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #yes {
+    background: #2ecc71;
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+  #no {
+    background: #e74c3c;
+    color: #fff;
+  }
+  #love {
+    display: none;
+    font-size: 26px;
+    color: #e91e63;
+  }
+</style>
+</head>
+<body>
+
+<div class="box" id="main">
+  <h1>Миний Валентин болох уу? 💘</h1>
+  <button id="yes">ТЭГЬЕ</button>
+  <button id="no">ҮГҮЙ</button>
+</div>
+
+<div class="box" id="love">
+  💙 За тэгвэл одоо албан ёсоор минийх шүү 💙<br><br>
+  😘
+</div>
+
+<script>
+let scale = 1;
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const main = document.getElementById("main");
+const love = document.getElementById("love");
+
+no.onclick = () => {
+  scale += 0.4;
+  yes.style.transform = `scale(${scale})`;
+
+  if (scale >= 3) {
+    yes.style.position = "fixed";
+    yes.style.top = "0";
+    yes.style.left = "0";
+    yes.style.width = "100vw";
+    yes.style.height = "100vh";
+    yes.style.fontSize = "40px";
+    no.style.display = "none";
+  }
+};
+
+yes.onclick = () => {
+  main.style.display = "none";
+  love.style.display = "block";
+};
+</script>
+
+</body>
+</html>
